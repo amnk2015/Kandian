@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, CalendarDays, Check, Flower2, Copy, Heart, Share2, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { calendarFile, countdown, guestName, invitationStudio, siteUrl, wedding } from "@/lib/wedding";
+import { calendarFile, countdown, guestFromSearch, invitationStudio, siteUrl, wedding } from "@/lib/wedding";
 import music from "@/assets/wedding-music.asset.json";
 import { MusicToggle, WeddingMusic } from "@/components/wedding-music";
 import { LanguageSwitch } from "@/components/language-switch";
@@ -32,15 +32,16 @@ export const Route = createFileRoute("/")({
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:image", content: `${siteUrl}/og-image.jpg` },
   ] }),
-  validateSearch: (search: Record<string, unknown>): { to?: string } => {
-    const to = guestName(search["to"]);
-    return to ? { to } : {};
+  // Keep the link's own values so the address bar stays as the guest received it; the name is read from them below.
+  validateSearch: (search: Record<string, unknown>): { g?: string; to?: string } => {
+    const g = search["g"], to = search["to"];
+    return { ...(typeof g === "string" ? { g } : {}), ...(typeof to === "string" ? { to } : {}) };
   },
   component: WeddingInvitation,
 });
 
 function WeddingInvitation() {
-  const { to: guest } = Route.useSearch();
+  const guest = guestFromSearch(Route.useSearch());
   const audioRef = useRef<HTMLAudioElement>(null);
   const [language, setLanguage] = useState<Language>("si");
   const [invitationOpened, setInvitationOpened] = useState(false);

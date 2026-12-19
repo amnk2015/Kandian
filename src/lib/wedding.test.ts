@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarFile, countdown, guestInvitationLink, guestName, wedding, venueDirectionsUrl } from "./wedding";
+import { calendarFile, countdown, decodeGuestName, encodeGuestName, guestFromSearch, guestInvitationLink, guestName, wedding, venueDirectionsUrl } from "./wedding";
 
 describe("Wedding invitation", () => {
   it("personalizes the invitation for Ekmini and Isuru", () => {
@@ -34,10 +34,25 @@ describe("Guest invitation links", () => {
     expect(guestName(42)).toBeUndefined();
     expect(guestName("a".repeat(200))).toHaveLength(80);
   });
-  it("builds a personal link at the invitation's address", () => {
-    const link = new URL(guestInvitationLink("https://isuruekmi.lovable.app/link?x=1", "සුනිල් මහතා සහ පවුල"));
+  it("builds a short personal link at the invitation's address", () => {
+    const link = new URL(guestInvitationLink("https://kandian.vercel.app/link?x=1", "ලහිරු අයියා සහ මධු අක්කා"));
     expect(link.pathname).toBe("/");
-    expect(link.searchParams.get("to")).toBe("සුනිල් මහතා සහ පවුල");
     expect(link.searchParams.has("x")).toBe(false);
+    expect(decodeGuestName(link.searchParams.get("g"))).toBe("ලහිරු අයියා සහ මධු අක්කා");
+    expect(link.toString().length).toBeLessThan(60);
+  });
+  it("round-trips Sinhala, English and mixed names through short codes", () => {
+    for (const name of ["ශ්‍රී ලාල් මහතා", "Mr. & Mrs. Perera", "W. D. ගාමිණි මුණසිංහ මහතා සහ පවුල", "Anushka 😊 family", "ඉසුරු"]) {
+      const code = encodeGuestName(name)!;
+      expect(code).toMatch(/^[su][A-Za-z0-9_-]+$/);
+      expect(decodeGuestName(code)).toBe(name);
+    }
+  });
+  it("ignores broken codes and still reads older links", () => {
+    expect(decodeGuestName("x123")).toBeUndefined();
+    expect(decodeGuestName("s!!")).toBeUndefined();
+    expect(decodeGuestName(undefined)).toBeUndefined();
+    expect(guestFromSearch({ to: "සුනිල් මහතා" })).toBe("සුනිල් මහතා");
+    expect(guestFromSearch({ g: encodeGuestName("ඉසුරු"), to: "other" })).toBe("ඉසුරු");
   });
 });

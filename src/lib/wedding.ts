@@ -49,10 +49,107 @@ export function guestName(value: unknown) {
   return name || undefined;
 }
 
-/** Builds a personal invitation link for one guest from the invitation's own address. */
+// Short guest codes. Sinhala letters all sit in one 128-character Unicode block (U+0D80–U+0DFF), so
+// each fits in 7 bits instead of the 9 URL characters it takes percent-encoded. A few slots that
+// Unicode leaves empty in that block carry the space, the joiner in "ශ්‍රී" and an escape for one
+// ASCII character. Names that pack better as plain UTF-8 (English names) use that instead.
+const codeAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const sinhalaBase = 0x0d80;
+const packedSpace = 0x00; // U+0D80 is unassigned
+const packedJoiner = 0x04; // U+0D84 is unassigned
+const packedAscii = 0x7f; // U+0DFF is unassigned; the next 7 bits are an ASCII character
+const unassignedSinhala = new Set([0x00, 0x04, 0x7f]);
+
+function bitsToCode(bits: number[]) {
+  let code = "";
+  for (let i = 0; i < bits.length; i += 6) {
+    let value = 0;
+    for (let j = 0; j < 6; j++) value = (value << 1) | (bits[i + j] ?? 0);
+    code += codeAlphabet[value];
+  }
+  return code;
+}
+
+function codeToBits(code: string) {
+  const bits: number[] = [];
+  for (const char of code) {
+    const value = codeAlphabet.indexOf(char);
+    if (value < 0) return undefined;
+    for (let j = 5; j >= 0; j--) bits.push((value >> j) & 1);
+  }
+  return bits;
+}
+
+function pushBits(bits: number[], value: number, width: number) {
+  for (let j = width - 1; j >= 0; j--) bits.push((value >> j) & 1);
+}
+
+function packSinhala(name: string) {
+  const bits: number[] = [];
+  for (const char of name) {
+    const point = char.codePointAt(0) ?? 0;
+    if (char === " ") pushBits(bits, packedSpace, 7);
+    else if (point === 0x200d) pushBits(bits, packedJoiner, 7);
+    else if (point >= sinhalaBase && point <= 0x0dff && !unassignedSinhala.has(point - sinhalaBase)) pushBits(bits, point - sinhalaBase, 7);
+    else if (point < 0x80) { pushBits(bits, packedAscii, 7); pushBits(bits, point, 7); }
+    else return undefined;
+  }
+  return `s${bitsToCode(bits)}`;
+}
+
+function packUtf8(name: string) {
+  const bits: number[] = [];
+  for (const byte of new TextEncoder().encode(name)) pushBits(bits, byte, 8);
+  return `u${bitsToCode(bits)}`;
+}
+
+/** Turns a guest's name into a short code for their invitation link (`?g=`). */
+export function encodeGuestName(name: string) {
+  const guest = guestName(name);
+  if (!guest) return undefined;
+  const sinhala = packSinhala(guest);
+  const utf8 = packUtf8(guest);
+  return sinhala && sinhala.length <= utf8.length ? sinhala : utf8;
+}
+
+/** Reads the guest's name back from a short code, or returns undefined if the code is broken. */
+export function decodeGuestName(value: unknown) {
+  if (typeof value !== "string" || value.length < 2 || value.length > 400) return undefined;
+  const bits = codeToBits(value.slice(1));
+  if (!bits) return undefined;
+  const read = (at: number, width: number) => bits.slice(at, at + width).reduce((total, bit) => (total << 1) | bit, 0);
+  if (value[0] === "s") {
+    let name = "";
+    for (let at = 0; at + 7 <= bits.length; at += 7) {
+      const symbol = read(at, 7);
+      if (symbol === packedSpace) name += " ";
+      else if (symbol === packedJoiner) name += "\u200d";
+      else if (symbol === packedAscii) {
+        if (at + 14 > bits.length) break;
+        at += 7;
+        name += String.fromCharCode(read(at, 7));
+      } else name += String.fromCodePoint(sinhalaBase + symbol);
+    }
+    return guestName(name);
+  }
+  if (value[0] === "u") {
+    const bytes = new Uint8Array(Math.floor(bits.length / 8));
+    for (let i = 0; i < bytes.length; i++) bytes[i] = read(i * 8, 8);
+    try { return guestName(new TextDecoder("utf-8", { fatal: true }).decode(bytes)); }
+    catch { return undefined; }
+  }
+  return undefined;
+}
+
+/** Reads the guest's name from an invitation link: the short `?g=` code, or the older `?to=` name. */
+export function guestFromSearch(search: { g?: unknown; to?: unknown }) {
+  return decodeGuestName(search.g) ?? guestName(search.to);
+}
+
+/** Builds a short personal invitation link for one guest from the invitation's own address. */
 export function guestInvitationLink(invitationUrl: string, name: string) {
   const url = new URL("/", invitationUrl);
-  const guest = guestName(name);
-  if (guest) url.searchParams.set("to", guest);
+  const code = encodeGuestName(name);
+  if (code) url.searchParams.set("g", code);
   return url.toString();
 }
