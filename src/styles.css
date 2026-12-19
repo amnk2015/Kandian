@@ -1,0 +1,348 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--primary);
+  --color-card: var(--background);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-destructive: var(--destructive);
+  --color-gold: var(--gold);
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+:root {
+  --background: oklch(0.985 0.015 120);
+  --foreground: oklch(0.32 0.045 145);
+  --primary: oklch(0.39 0.07 145);
+  --primary-foreground: oklch(0.99 0.009 120);
+  --secondary: oklch(0.95 0.04 125);
+  --muted: oklch(0.96 0.028 125);
+  --muted-foreground: oklch(0.49 0.038 145);
+  --accent: oklch(0.91 0.047 130);
+  --border: oklch(0.82 0.04 130);
+  --gold: oklch(0.64 0.075 85);
+  --destructive: oklch(0.55 0.18 25);
+  --shadow: 0 15px 65px oklch(0.25 0.03 140 / 0.10);
+  --opening-ink: var(--foreground);
+  --opening-shadow: 0 2px 15px oklch(0.99 0.009 120 / 0.65);
+  --paper-veil: oklch(0.985 0.015 120 / 0.88);
+  --botanical-shade: oklch(0.35 0.06 145 / 0.14);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: var(--accent); }
+}
+.site-header { height: 90px; display: flex; align-items: center; justify-content: space-between; padding: 0 6%; border-bottom: 1px solid var(--border); background: var(--secondary); }
+.monogram { font-family: var(--font-serif); font-size: 30px; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 5px; }
+.monogram span { font-family: var(--font-script); color: var(--gold); font-size: 27px; }
+.site-nav { display: flex; align-items: center; gap: 38px; }
+.site-nav a { font-size: 12px; text-decoration: none; color: var(--muted-foreground); transition: color 200ms; }
+.site-nav a:hover { color: var(--primary); }
+.header-end { display: flex; align-items: center; gap: 18px; }
+.header-date { font-size: 10px; text-transform: uppercase; letter-spacing: 0; color: var(--muted-foreground); }
+.hero { position: relative; min-height: 690px; height: calc(100svh - 230px); max-height: 950px; display: flex; justify-content: center; align-items: center; overflow: hidden; isolation: isolate; }
+.hero-art { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; z-index: -2; }
+.hero-content { text-align: center; padding: 45px 20px 100px; max-width: 650px; animation: rise 1.2s ease-out both; }
+/* The second screen is a portrait Sinhala invitation in the shared botanical palette. */
+.sinhala-invitation {
+  background: var(--secondary); color: var(--foreground); padding: 22px 0 50px;
+  font-family: 'Noto Serif Sinhala', serif; text-align: center;
+}
+.sinhala-card { position: relative; width: min(100%, 560px); aspect-ratio: 851 / 1849; margin: 0 auto; container-type: inline-size; }
+.sinhala-card-art { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sinhala-card-toolbar { position: absolute; top: 2.5%; left: 6%; right: 6%; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.sinhala-card-toolbar .monogram { font-size: clamp(20px, 5cqw, 29px); background: var(--background); border: 1px solid var(--border); border-radius: 50%; width: 58px; height: 58px; justify-content: center; flex-shrink: 0; }
+.sinhala-card-toolbar button { font-family: 'Noto Serif Sinhala', serif; font-size: clamp(9px, 2.2cqw, 12px); border-radius: 999px; background: var(--background); }
+.sinhala-card-copy { position: absolute; top: 9.5%; left: 13%; right: 10%; }
+.sinhala-welcome { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: clamp(12px, 3cqw, 17px); color: var(--gold); margin: 0 0 10px; }
+.sinhala-welcome::before, .sinhala-welcome::after { content: ''; width: clamp(18px, 6cqw, 34px); height: 1px; background: currentColor; opacity: 0.7; }
+.sinhala-wedding-title { font-size: clamp(30px, 7.4cqw, 42px); font-weight: 600; line-height: 1.45; color: var(--primary); margin: 0 0 14px; }
+.sinhala-family-intro { display: inline-block; font-size: clamp(10px, 2.5cqw, 14px); color: var(--muted-foreground); margin: 0 0 18px; padding: 4px 16px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sinhala-families { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(6px, 2cqw, 14px); align-items: end; }
+.sinhala-family { display: flex; flex-direction: column; align-items: center; }
+.sinhala-parents { font-size: clamp(9.5px, 2.35cqw, 13px); line-height: 1.75; margin: 0; color: var(--foreground); text-wrap: balance; }
+.sinhala-parents span, .sinhala-parents small { display: block; white-space: nowrap; }
+.sinhala-parents small { font-size: 0.88em; color: var(--muted-foreground); }
+.sinhala-relation { font-size: clamp(9.5px, 2.35cqw, 13px); color: var(--gold); margin: 8px 0 0; padding-top: 6px; border-top: 1px solid oklch(0.64 0.075 85 / 0.45); }
+.sinhala-name { display: block; white-space: nowrap; font-size: clamp(26px, 7cqw, 40px); font-weight: 600; line-height: 1.5; color: var(--primary); margin-top: 26px; }
+.sinhala-ampersand { align-self: end; font-family: var(--font-script); font-size: clamp(34px, 8.5cqw, 50px); line-height: 1; color: var(--gold); padding-bottom: clamp(0px, 0.8cqw, 4px); }
+.sinhala-ornament { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--gold); margin: 10px auto 0; }
+.sinhala-ornament::before, .sinhala-ornament::after { content: ''; width: 55px; height: 1px; background: var(--gold); }
+/* Narrow cards: keep the names block clear of the couple portrait. */
+@container (max-width: 440px) {
+  .sinhala-card-copy { top: 8%; }
+  .sinhala-welcome { margin-bottom: 4px; }
+  .sinhala-wedding-title { font-size: 26px; line-height: 1.4; margin-bottom: 8px; }
+  .sinhala-family-intro { margin-bottom: 8px; padding: 2px 12px; }
+  .sinhala-relation { margin-top: 5px; padding-top: 4px; }
+  .sinhala-name { font-size: 24px; line-height: 1.4; margin-top: 16px; }
+  .sinhala-ornament { margin-top: 4px; }
+}
+.sinhala-invite-copy { font-size: clamp(10px, 2.6cqw, 15px); line-height: 1.9; margin: 0; }
+.sinhala-date-card { position: relative; width: min(calc(100% - 40px), 480px); margin: -12px auto 0; background: var(--background); border: 1px solid var(--border); border-radius: 18px; padding: 26px 20px 22px; box-shadow: var(--shadow); }
+.sinhala-date-heart { display: block; margin: 0 auto 15px; color: var(--gold); }
+.sinhala-guest { font-size: 15px; line-height: 1.8; color: var(--muted-foreground); margin: 0 auto 12px; max-width: 32ch; text-wrap: balance; }
+.sinhala-guest strong { font-size: 18px; font-weight: 600; color: var(--primary); }
+.sinhala-date-card .sinhala-invite-copy { margin-bottom: 20px; }
+.sinhala-date { font-size: 21px; color: var(--primary); margin: 0 0 10px; }
+.sinhala-poruwa { padding: 16px 0; margin: 16px 0 20px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.sinhala-poruwa h2 { font-size: 20px; font-weight: 500; line-height: 1.7; color: var(--primary); margin: 0 0 8px; }
+.sinhala-poruwa p { font-size: 13px; line-height: 1.9; color: var(--muted-foreground); margin: 0; }
+.sinhala-venue { font-size: 15px; margin: 0 0 20px; }
+.sinhala-more { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 11px; text-decoration: none; margin-top: 20px; }
+@media (max-width: 640px) {
+  .sinhala-invitation { padding-top: 0; padding-bottom: 35px; }
+  .sinhala-welcome { margin-bottom: 6px; }
+  .sinhala-wedding-title { margin-bottom: 10px; }
+  .sinhala-family-intro { margin-bottom: 12px; }
+  .sinhala-ornament { margin-top: 6px; }
+}
+.eyebrow { font-size: 10px; font-weight: 500; text-transform: uppercase; color: var(--muted-foreground); }
+.botanical-divider { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 28px auto; color: var(--gold); }
+.botanical-divider::before, .botanical-divider::after { content: ''; height: 1px; width: 45px; background: var(--border); }
+.couple-names { font-family: var(--font-script); color: var(--primary); font-weight: 400; font-size: 108px; line-height: 1.05; margin: 15px 0 25px; }
+.couple-names .ampersand { display: block; font-family: var(--font-serif); font-size: 42px; font-style: italic; color: var(--gold); line-height: 1.15; margin: 0; }
+.hero-copy { font-family: var(--font-serif); font-size: 21px; line-height: 1.6; margin: 0 auto 28px; max-width: 350px; }
+.hero-date { font-family: var(--font-serif); font-size: 23px; margin: 0 0 8px; }
+.hero-place { font-size: 10px; color: var(--muted-foreground); margin-bottom: 30px; }
+.hero-bottom { position: absolute; bottom: 25px; width: 100%; text-align: center; color: var(--muted-foreground); }
+.hero-bottom a { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; font-size: 9px; text-decoration: none; }
+.hero-bottom svg { animation: float 2.5s ease-in-out infinite; }
+.side-note { position: absolute; left: 4%; top: 50%; writing-mode: vertical-rl; font-size: 9px; color: var(--muted-foreground); }
+.section { padding: 70px 24px; text-align: center; }
+.section-title { font-family: var(--font-serif); font-size: 48px; font-weight: 400; margin: 14px 0 16px; line-height: 1.15; }
+.section-copy { font-family: var(--font-serif); font-size: 20px; line-height: 1.7; max-width: 570px; margin: 0 auto; color: var(--muted-foreground); }
+.countdown-section { background: var(--secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.countdown-section:lang(si) { font-family: 'Noto Serif Sinhala', serif; }
+.countdown-section:lang(si) .section-title { font-family: inherit; font-size: clamp(26px, 3vw, 38px); line-height: 1.7; }
+.countdown-section:lang(si) .eyebrow { font-size: 12px; line-height: 1.9; }
+.countdown-section:lang(si) .countdown-unit span { font-size: 12px; }
+.countdown { display: flex; justify-content: center; gap: 35px; margin: 35px auto 0; }
+.countdown-unit { min-width: 65px; }
+.countdown-unit strong { display: block; font-family: var(--font-serif); font-size: 47px; font-weight: 400; line-height: 1.15; }
+.countdown-unit span { font-size: 9px; text-transform: uppercase; color: var(--muted-foreground); }
+.event-grid { display: grid; grid-template-columns: 1fr 1fr; max-width: 800px; margin: 45px auto 0; }
+.event { padding: 15px 35px; }
+.event + .event { border-left: 1px solid var(--border); }
+.event > svg { color: var(--gold); margin: 0 auto 17px; }
+.event h3 { font-family: var(--font-serif); font-size: 28px; margin: 8px; font-weight: 400; }
+.event p { color: var(--muted-foreground); font-size: 12px; line-height: 1.9; }
+.note-section { background: var(--muted); }
+.wedding-thanks { font-family: 'Noto Serif Sinhala', serif; padding: 80px 32px 85px; border-top: 1px solid var(--border); }
+.wedding-thanks::after { display: none; }
+.thanks-eyebrow { margin: 0 0 16px; color: var(--muted-foreground); font-size: 12px; }
+.thanks-title { margin: 0; color: var(--foreground); font-size: clamp(46px, 7vw, 56px); line-height: 1.6; font-weight: 700; }
+.thanks-ornament { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 20px auto 30px; color: var(--gold); font-size: 14px; }
+.thanks-ornament::before, .thanks-ornament::after { content: ''; width: 50px; height: 1px; background: var(--gold); }
+.thanks-copy { max-width: 590px; margin: 0 auto; color: var(--foreground); font-size: 16px; line-height: 2.4; font-weight: 500; }
+.thanks-keepsake { width: min(100%, 330px); margin: 40px auto 0; border: 1px solid var(--gold); border-radius: 140px 140px 22px 22px; padding: 40px 20px 25px; background: var(--paper-veil); }
+.thanks-names { display: flex; align-items: center; justify-content: center; gap: 15px; color: var(--foreground); font-size: 26px; line-height: 1.8; margin: 0; font-weight: 500; }
+.thanks-names svg { color: var(--gold); flex-shrink: 0; }
+.thanks-rule { width: 42px; height: 1px; margin: 16px auto; background: var(--gold); }
+.thanks-date { color: var(--primary); font-size: 14px; margin: 0; line-height: 1.8; }
+.thanks-portrait { width: min(100%, 420px); margin: 48px auto 0; padding: 10px; border: 1px solid var(--gold); border-radius: 220px 220px 24px 24px; background: var(--paper-veil); box-shadow: var(--shadow); }
+.thanks-portrait img { display: block; width: 100%; height: auto; border-radius: 210px 210px 16px 16px; }
+@media (max-width: 640px) {
+  .wedding-thanks { padding: 65px 32px; }
+  .thanks-copy { font-size: 15px; }
+  .thanks-keepsake { margin-top: 32px; }
+}
+@media (max-width: 400px) { .thanks-line-break { display: none; } }
+.note-signature { font-family: var(--font-script); font-size: 42px; color: var(--primary); margin-top: 26px; }
+.site-footer { display: flex; align-items: center; justify-content: space-between; padding: 26px 6%; font-size: 10px; color: var(--muted-foreground); }
+.letter { text-align: center; padding: 35px 10px; }
+.letter-icon { margin: 0 auto 20px; color: var(--gold); }
+.letter .section-title { font-size: 38px; }
+.letter .section-copy { font-size: 19px; }
+.share-notice { font-size: 12px; text-align: center; color: var(--primary); min-height: 18px; margin: 12px 0 0; }
+.botanical-section { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at top left, var(--accent), transparent 55%), radial-gradient(ellipse at bottom right, var(--secondary), transparent 55%), var(--background); }
+
+.botanical-section::after { content: ''; position: absolute; inset: 18px; border: 1px solid var(--border); border-radius: 100px 12px; pointer-events: none; z-index: -1; }
+.botanical-section .section-copy { max-width: 530px; }
+
+.botanical-letter { overflow: hidden; width: calc(100% - 32px); border-color: var(--border); box-shadow: 0 18px 70px var(--botanical-shade); }
+.botanical-letter { background: radial-gradient(ellipse at top left, var(--secondary), transparent 65%), var(--background); }
+.music-toggle { position: fixed; right: 20px; bottom: 20px; z-index: 45; border-radius: 50%; box-shadow: var(--shadow); width: 44px; height: 44px; }
+.music-status { position: fixed; right: 20px; bottom: 74px; z-index: 45; max-width: 230px; padding: 8px 12px; background: var(--background); color: var(--primary); border: 1px solid var(--border); border-radius: 6px; font-size: 11px; }
+.botanical-flourish { display: block; margin: 0 auto 18px; color: var(--primary); }
+.wedding-opening {
+  --primary: oklch(0.39 0.064 145);
+  --primary-foreground: oklch(0.99 0.009 120);
+  --background: oklch(0.96 0.028 125);
+  --accent: oklch(0.89 0.04 135);
+  --border: oklch(0.75 0.043 140);
+  --ring: var(--primary);
+  --opening-ink: oklch(0.35 0.063 145);
+  position: relative; min-height: 640px; height: 100svh; overflow: hidden; isolation: isolate; background: var(--background);
+}
+.opening-surround { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(8px); opacity: 0.38; z-index: -1; }
+.opening-portrait { position: relative; height: 100%; width: min(100%, 56.25svh); min-width: 360px; margin: 0 auto; container-type: inline-size; box-shadow: var(--shadow); }
+.opening-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: -1; }
+.opening-portrait { isolation: isolate; }
+.opening-heading { position: absolute; top: 22%; left: 18%; width: 64%; text-align: center; color: var(--opening-ink); animation: rise 1.2s ease-out both; }
+.opening-heading:lang(si), .opening-action:lang(si), .opening-language { font-family: 'Noto Serif Sinhala', serif; }
+.opening-heading:lang(si) { top: 15%; }
+.opening-shri { font-family: 'Noto Serif Sinhala', serif; font-weight: 500; font-size: clamp(28px, 7cqw, 64px); line-height: 1.3; color: inherit; margin: 0; }
+.opening-title { font-family: var(--font-serif); font-weight: 500; font-size: clamp(28px, 7cqw, 64px); line-height: 1.6; margin: 0; }
+.opening-title:lang(si) { font-family: 'Noto Serif Sinhala', serif; }
+.opening-eyebrow { font-size: clamp(11px, 2.6cqw, 19px); margin: 8px 0 22px; line-height: 1.8; opacity: 0.9; }
+.opening-names { font-family: var(--font-script); font-size: clamp(42px, 10cqw, 90px); line-height: 1.6; margin: 0; }
+.opening-names:lang(si) { font-family: 'Noto Serif Sinhala', serif; font-size: clamp(44px, 10.5cqw, 92px); font-weight: 600; line-height: 1.45; color: var(--primary); }
+.opening-names span { display: block; font-family: var(--font-serif); font-style: italic; font-size: 0.4em; line-height: 1.5; margin: 6px 0; }
+.opening-names span:lang(si) { font-family: 'Noto Serif Sinhala', serif; font-style: normal; }
+.opening-rule { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 22px auto 16px; }
+.opening-date { font-size: clamp(15px, 3.6cqw, 27px); font-weight: 500; line-height: 1.6; color: var(--primary); margin: 0 0 8px; }
+.opening-date span { display: block; font-size: 0.62em; font-weight: 400; color: var(--opening-ink); opacity: 0.85; }
+.opening-venue { font-size: clamp(10px, 2.2cqw, 19px); margin: 0; }
+.opening-action { position: absolute; bottom: 12%; left: 0; width: 100%; text-align: center; padding: 0 20px; animation: rise 1.3s ease-out both; }
+.opening-action > button { height: 54px; min-width: 240px; font-size: 15px; border-radius: 999px; box-shadow: 0 10px 28px oklch(0.3 0.06 145 / 0.28); transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 280ms ease, background-color 280ms ease; }
+.opening-action > button svg { transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.opening-action > button:hover { transform: translateY(-2px); box-shadow: 0 16px 36px oklch(0.3 0.06 145 / 0.34); }
+.opening-action > button:hover svg { transform: translateX(4px); }
+.opening-action > button:active { transform: translateY(0) scale(0.97); box-shadow: 0 6px 16px oklch(0.3 0.06 145 / 0.3); transition-duration: 120ms; }
+.opening-action > button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.language-switch { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--paper-veil); border: 1px solid var(--border); box-shadow: 0 6px 20px oklch(0.25 0.03 140 / 0.14); backdrop-filter: blur(8px); }
+.language-switch button { height: 34px; border-radius: 999px; min-width: 76px; padding: 0 14px; font-size: 13px; color: var(--primary); transition: background-color 250ms ease, color 250ms ease; }
+.language-switch button:lang(si) { font-family: 'Noto Serif Sinhala', serif; }
+.language-switch button:lang(en) { font-family: var(--font-serif); font-size: 15px; }
+.language-switch button[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); }
+.language-switch button[aria-pressed="true"]:hover { background: var(--primary); color: var(--primary-foreground); }
+.opening-language { position: absolute; bottom: 3.5%; left: 50%; transform: translateX(-50%); }
+.invitation-language { position: fixed; left: 20px; bottom: 20px; z-index: 45; }
+.music-toggle { transition: transform 200ms ease, background-color 200ms ease; }
+.music-toggle:active { transform: scale(0.92); }
+.music-toggle[data-playing="true"] { color: var(--primary); }
+.opening-music.music-toggle { position: absolute; right: 18px; top: 18px; bottom: auto; background: var(--paper-veil); }
+/* Gentle fades when the invitation opens and when the language changes. */
+.invitation-enter { animation: fade-in 700ms ease-out both; }
+.language-fade { animation: fade-in 450ms ease-out both; }
+@media (max-width: 640px) {
+  .opening-portrait { width: 100%; min-width: 0; }
+  .opening-heading { top: 23%; }
+  .opening-heading:lang(si) { top: 16%; }
+  .opening-eyebrow { margin-bottom: 20px; }
+  .opening-rule { margin: 18px auto 16px; }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 50% { transform: translateY(5px); } }
+/* Soft jasmine flowers and petals drifting over the whole invitation. */
+.falling-petals { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.falling-petal { position: absolute; top: -40px; width: var(--petal-size); height: var(--petal-size); animation: petal-fall var(--petal-duration) linear var(--petal-delay) infinite; }
+.falling-petal svg { display: block; width: 100%; height: 100%; fill: oklch(1 0 0); stroke: oklch(0.55 0.06 140 / 0.55); stroke-width: 0.7; filter: drop-shadow(0 2px 3px oklch(0.3 0.06 145 / 0.45)); animation: petal-sway calc(var(--petal-duration) / 3) ease-in-out var(--petal-delay) infinite alternate; }
+.falling-petal .falling-petal-heart { fill: var(--gold); stroke: none; opacity: 0.9; }
+@keyframes petal-fall { from { transform: translateY(0); opacity: 0; } 6% { opacity: 1; } 92% { opacity: 1; } to { transform: translateY(calc(100vh + 80px)); opacity: 0; } }
+@keyframes petal-sway { from { transform: translateX(0) rotate(0deg); } to { transform: translateX(var(--petal-sway)) rotate(220deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .falling-petals { display: none; }
+  .invitation-enter, .language-fade, .opening-heading, .opening-action { animation: none; }
+  .opening-action > button, .opening-action > button svg, .music-toggle { transition: none; }
+}
+@media (min-width: 1600px) { .hero-art { object-fit: fill; } }
+@media (max-width: 640px) {
+  .site-header { height: 72px; padding: 0 22px; }
+  .site-nav, .header-date, .side-note { display: none; }
+  .header-end { gap: 8px; }
+  .hero { min-height: 660px; height: calc(100svh - 110px); max-height: 820px; }
+  .hero-art { object-fit: fill; }
+  .hero-content { padding-top: 20px; padding-bottom: 65px; }
+  .couple-names { font-size: 89px; }
+  .hero-copy { font-size: 19px; max-width: 275px; }
+  .hero-date { font-size: 22px; }
+  .section { padding: 55px 24px; }
+  .section-title { font-size: 39px; }
+  .countdown { gap: 16px; }
+  .countdown-unit { min-width: 55px; }
+  .countdown-unit strong { font-size: 39px; }
+  .event-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 25px; }
+  .event + .event { border-left: 0; border-top: 1px solid var(--border); padding-top: 35px; }
+  .site-footer { padding: 25px 22px; gap: 20px; }
+  .botanical-section { padding-left: 30px; padding-right: 30px; }
+  .music-toggle { right: 14px; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } }
+
+.venue-map-section { background: var(--secondary); }
+.venue-map-shell { max-width: 760px; margin: 28px auto 22px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--background); box-shadow: var(--shadow); }
+.venue-map-shell iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; min-height: 300px; border: 0; }
+/* The full poruwa painting stays visible; the map prompt sits on the lawn below it. */
+.venue-map-placeholder { position: relative; aspect-ratio: 1609 / 977; display: flex; align-items: flex-end; justify-content: center; padding: 14px; isolation: isolate; }
+.venue-garden-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+.venue-map-prompt { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border: 1px solid var(--border); border-radius: 999px; background: var(--paper-veil); backdrop-filter: blur(8px); box-shadow: 0 6px 24px oklch(0.25 0.03 140 / 0.12); }
+.venue-map-prompt > p { display: flex; align-items: center; gap: 6px; margin: 0; }
+.venue-map-prompt > p svg { color: var(--gold); flex-shrink: 0; }
+.venue-map-prompt > button { border-radius: 999px; }
+.venue-map-placeholder p { font-size: 13px; color: var(--muted-foreground); max-width: 390px; }
+.venue-map-prompt > p[role="status"] { flex-basis: 100%; }
+@media (max-width: 640px) {
+  .venue-map-placeholder { aspect-ratio: auto; display: block; padding: 0; }
+  .venue-garden-art { position: static; display: block; height: auto; aspect-ratio: 1609 / 977; }
+  .venue-map-prompt { flex-direction: column; gap: 10px; padding: 14px 16px 16px; border: 0; border-top: 1px solid var(--border); border-radius: 0; box-shadow: none; backdrop-filter: none; background: var(--background); }
+}
+.venue-map-section:lang(si) { font-family: 'Noto Serif Sinhala', serif; }
+.venue-map-section .section-title { font-family: inherit; font-size: 30px; }
+.venue-map-section .section-copy { font-family: inherit; font-size: 16px; }
+/* Guest link maker (/link): the page the couple uses to make a personal invitation link for each guest. */
+.link-maker { min-height: 100svh; display: grid; place-items: center; padding: 32px 16px; font-family: 'Noto Serif Sinhala', serif; }
+.link-maker-card { width: min(100%, 480px); background: var(--background); border: 1px solid var(--border); border-radius: 18px; padding: 30px 22px; box-shadow: var(--shadow); text-align: center; }
+.link-maker-heart { display: block; margin: 0 auto 12px; color: var(--gold); }
+.link-maker-title { font-size: 24px; font-weight: 500; line-height: 1.6; color: var(--primary); margin: 0 0 6px; }
+.link-maker-help { font-size: 13px; line-height: 1.9; color: var(--muted-foreground); margin: 0 0 20px; }
+.link-maker-form { display: grid; gap: 10px; text-align: left; }
+.link-maker-result { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
+.link-maker-url { font-family: ui-monospace, monospace; font-size: 12px; line-height: 1.6; word-break: break-all; background: var(--muted); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; text-align: left; }
+.link-maker-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* English invitation: the same layout, set in the serif and script faces. */
+.sinhala-invitation:lang(en) { font-family: var(--font-serif); }
+.sinhala-invitation:lang(en) .sinhala-card-toolbar button { font-family: var(--font-sans); }
+.sinhala-welcome:lang(en) { font-style: italic; font-size: clamp(14px, 3.4cqw, 19px); }
+.sinhala-wedding-title:lang(en) { font-weight: 500; font-size: clamp(34px, 8.4cqw, 48px); line-height: 1.1; }
+.sinhala-family-intro:lang(en) { font-size: clamp(12px, 2.9cqw, 16px); font-style: italic; }
+.sinhala-parents:lang(en) { font-size: clamp(11px, 2.6cqw, 14px); line-height: 1.5; }
+.sinhala-parents:lang(en) small { font-style: italic; }
+.sinhala-relation:lang(en) { font-size: clamp(11px, 2.6cqw, 14px); font-style: italic; }
+.sinhala-name:lang(en) { font-family: var(--font-script); font-weight: 400; font-size: clamp(40px, 10cqw, 58px); line-height: 1.2; }
+.sinhala-date-card:lang(en) .sinhala-invite-copy { font-size: clamp(15px, 3.4cqw, 19px); }
+.sinhala-date-card:lang(en) .sinhala-poruwa h2 { font-size: 24px; }
+.sinhala-date-card:lang(en) .sinhala-poruwa p, .sinhala-date-card:lang(en) .sinhala-more { font-family: var(--font-sans); }
+.wedding-thanks:lang(en) { font-family: var(--font-serif); }
+.wedding-thanks:lang(en) .thanks-title { font-weight: 500; }
+.wedding-thanks:lang(en) .thanks-copy { font-size: 19px; line-height: 1.9; }
+.wedding-thanks:lang(en) .thanks-names { font-family: var(--font-script); font-size: 34px; font-weight: 400; }
+.venue-map-section:lang(en) .section-title { font-family: var(--font-serif); font-size: 40px; }
+.venue-map-section:lang(en) .section-copy { font-family: var(--font-serif); font-size: 19px; }
+.botanical-letter:lang(si), .botanical-letter:lang(si) .section-title, .botanical-letter:lang(si) .section-copy, .botanical-letter:lang(si) .hero-date { font-family: 'Noto Serif Sinhala', serif; }
+.botanical-letter:lang(si) .section-title { font-size: 30px; line-height: 1.6; }
+.botanical-letter:lang(si) .section-copy { font-size: 16px; line-height: 2; }
+.botanical-letter:lang(si) .note-signature { font-family: 'Noto Serif Sinhala', serif; font-size: 26px; font-weight: 500; }
+.share-title { font-family: var(--font-serif); font-size: 30px; font-weight: 400; line-height: 1.3; }
+.share-title:lang(si) { font-family: 'Noto Serif Sinhala', serif; font-size: 22px; font-weight: 500; line-height: 1.7; }
+.site-footer:lang(si) { font-family: 'Noto Serif Sinhala', serif; font-size: 11px; }
+@media (max-width: 640px) {
+  .invitation-language { left: 14px; bottom: 14px; }
+  .language-switch button { min-width: 64px; padding: 0 10px; }
+}
