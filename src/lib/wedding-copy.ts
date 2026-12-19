@@ -21,8 +21,7 @@ export const weddingCopy = {
     countdown: { eyebrow: "සෑම මොහොතකම අපේ විශේෂ දවස ළං වෙනවා", title: "අපේ මංගල දිනයට තව", label: "මංගල දිනයට ඉතිරි කාලය", units: { days: "දින", hours: "පැය", minutes: "මිනිත්තු", seconds: "තත්පර" }, date: "2027 පෙබරවාරි 03 · බදාදා", arrived: "අද අපේ මංගල දිනයයි!", note: "ඔබගේ පැමිණීම අපට වටිනාම තෑග්ගයි", next: "ස්ථානය බලන්න" },
     venue: {
       eyebrow: "අපේ විශේෂ දවසේ හමුවෙමු", title: "උත්සවය පැවැත්වෙන ස්ථානය", address: wedding.venueSinhala,
-      prompt: "Google Maps හි ස්ථානය බලන්න.", showMap: "Google Map බලන්න", directions: "මාර්ගය බලන්න",
-      noKey: "සිතියම දැන් ලබාගත නොහැක. පහත බොත්තමෙන් මාර්ගය බලන්න.", preview: "සිතියම preview එකෙන් බලන්න. පහත බොත්තමෙන් Google Maps විවෘත කරන්න.",
+      mapTitle: "අස්ලිය රීජන්සි ස්ථානය Google Maps හි", directions: "මාර්ගය බලන්න",
     },
     thanks: { label: "අපේ ස්තුතිය", eyebrow: "ඔබ සැමට ආදරයෙන්", title: "ස්තුතියි", copy: ["සෙනෙහසින් ලියැවෙන අපගේ ජීවිත කතාවේ", "සුන්දරම දිනය, ඔබගේ පැමිණීමෙන්", "තවත් අර්ථවත් වනු ඇතැයි අපි විශ්වාස කරමු."], bride: "එක්මිණී", groom: "ඉසුරු", date: "2027 පෙබරවාරි 03" },
     footer: "අප ආදරය කරන ඔබ සැමට, ආදරයෙන්.",
@@ -48,8 +47,7 @@ export const weddingCopy = {
     countdown: { eyebrow: "Every moment brings our special day closer", title: "Counting down to our wedding", label: "Time left until the wedding", units: { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" }, date: wedding.dateLabel, arrived: "Today is our wedding day!", note: "Your presence is the most precious gift to us", next: "See the venue" },
     venue: {
       eyebrow: "Meet us on our special day", title: "The Venue", address: wedding.venue,
-      prompt: "See the venue on Google Maps.", showMap: "View Google Map", directions: "Get directions",
-      noKey: "The map isn't available right now. Use the button below for directions.", preview: "View the map in the published invitation. Use the button below to open Google Maps.",
+      mapTitle: "Asliya Regency wedding venue on Google Maps", directions: "Get directions",
     },
     thanks: { label: "Our thanks", eyebrow: "With love to you all", title: "Thank you", copy: ["On the most beautiful day", "of our life's love story, your presence", "will make it all the more meaningful."], bride: wedding.bride, groom: wedding.groom, date: "3 February 2027" },
     footer: "Made with love, for the people we love.",

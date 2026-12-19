@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calendarFile, countdown, decodeGuestName, encodeGuestName, guestFromSearch, guestInvitationLink, guestName, wedding, venueDirectionsUrl } from "./wedding";
+import { calendarFile, countdown, decodeGuestName, encodeGuestName, guestFromSearch, guestInvitationLink, guestName, wedding, venueDirectionsUrl, venueMapEmbedUrl } from "./wedding";
 
 describe("Wedding invitation", () => {
   it("personalizes the invitation for Ekmini and Isuru", () => {
@@ -23,6 +23,12 @@ describe("Wedding invitation", () => {
     const url = new URL(venueDirectionsUrl());
     expect(url.searchParams.get("destination_place_id")).toBe("ChIJFUkMUuU44zoRKysrAuMnCNY");
     expect(url.searchParams.get("destination")).toBe("Asliya Regency, Pilassa, Kurunegala");
+  });
+  it("embeds the venue map without an API key", () => {
+    const url = new URL(venueMapEmbedUrl("si"));
+    expect(url.searchParams.get("output")).toBe("embed");
+    expect(url.searchParams.get("q")).toBe("Asliya Regency, Pilassa, Kurunegala");
+    expect(url.searchParams.get("hl")).toBe("si");
   });
 });
 

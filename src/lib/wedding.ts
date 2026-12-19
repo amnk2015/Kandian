@@ -23,6 +23,12 @@ export function venueDirectionsUrl() {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(wedding.venue)}&destination_place_id=${wedding.venuePlaceId}`;
 }
 
+/** A Google Maps embed that needs no API key, so the venue map shows on every host. */
+export function venueMapEmbedUrl(language: string) {
+  const params = new URLSearchParams({ q: wedding.venue, hl: language, z: "16", output: "embed" });
+  return `https://www.google.com/maps?${params}`;
+}
+
 function escapeCalendarText(value: string) {
   return value.replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
 }
