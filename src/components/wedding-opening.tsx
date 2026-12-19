@@ -36,14 +36,12 @@ export function WeddingOpening({ image, video, language, onLanguageChange, music
       <div className="opening-portrait">
       <img className="opening-scene" src={image} alt="A jasmine-draped ivory wedding scroll in a light-green Sri Lankan garden" width={1008} height={1792} fetchPriority="high" />
       {video && <video ref={videoRef} className="opening-scene opening-video" src={video} poster={image} muted loop playsInline preload="auto" aria-hidden="true" />}
+      <div className="opening-banner-light" aria-hidden="true" />
       <MusicToggle className="opening-music" playing={musicPlaying} labels={copy.music} onToggle={onToggleMusic} />
       <div className="opening-heading" key={language}>
         {text.shri && <p className="opening-shri">{text.shri}</p>}
         <h1 className="opening-title">{text.title}</h1>
-        <p className="opening-eyebrow">{text.eyebrow}</p>
         <p className="opening-names">{text.bride}<span>{text.and}</span>{text.groom}</p>
-        <div className="opening-rule" />
-        <p className="opening-date">{text.date}<span>{text.weekday}</span></p>
       </div>
       <div className="opening-action">
         <Button variant="invitation" size="lg" className="opening-open" onClick={onOpen}>{text.open} <ArrowRight size={17} /></Button>

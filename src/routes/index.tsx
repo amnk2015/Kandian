@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, CalendarDays, Check, Flower2, Copy, Heart, Share2, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { calendarFile, countdown, guestName, wedding } from "@/lib/wedding";
+import { calendarFile, countdown, guestName, invitationStudio, wedding } from "@/lib/wedding";
 import music from "@/assets/wedding-music.asset.json";
 import { MusicToggle, WeddingMusic } from "@/components/wedding-music";
 import { LanguageSwitch } from "@/components/language-switch";
@@ -19,10 +19,10 @@ import coupleCard from "@/assets/couple-invitation-card.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "Ekmi & Isuru — Our Wedding" },
-    { name: "description", content: "Together with our families, Ekmi and Isuru invite you to celebrate a lifetime of love." },
-    { property: "og:title", content: "Ekmi & Isuru — You're invited" },
-    { property: "og:description", content: "Join us as we begin our forever. A wedding invitation from Ekmi and Isuru." },
+    { title: "Ekmini & Isuru — Our Wedding" },
+    { name: "description", content: "Together with our families, Ekmini and Isuru invite you to celebrate a lifetime of love." },
+    { property: "og:title", content: "Ekmini & Isuru — You're invited" },
+    { property: "og:description", content: "Join us as we begin our forever. A wedding invitation from Ekmini and Isuru." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -56,7 +56,7 @@ function WeddingInvitation() {
     const url = URL.createObjectURL(new Blob([calendarFile()], { type: "text/calendar;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "Ekmi-and-Isuru-wedding.ics";
+    anchor.download = "Ekmini-and-Isuru-wedding.ics";
     anchor.click();
     URL.revokeObjectURL(url);
   }
@@ -96,11 +96,11 @@ function WeddingInvitation() {
       <MusicToggle className="invitation-music" playing={musicPlaying} labels={copy.music} onToggle={toggleMusic} />
       <LanguageSwitch className="invitation-language" language={language} onChange={setLanguage} />
       <main className="invitation-enter" lang={language}>
-        <section className="sinhala-invitation" id="invitation" lang={language} aria-label="Ekmi and Isuru wedding invitation">
+        <section className="sinhala-invitation" id="invitation" lang={language} aria-label="Ekmini and Isuru wedding invitation">
           <div className="sinhala-card">
-            <img src={weddingAssetUrl({ url: coupleCard })} className="sinhala-card-art" alt="Illustrated portrait of Ekmi and Isuru in Kandyan bridal and nilame attire, surrounded by white jasmine and a gold frame" width={851} height={1849} fetchPriority="high" />
+            <img src={weddingAssetUrl({ url: coupleCard })} className="sinhala-card-art" alt="Illustrated portrait of Ekmini and Isuru in Kandyan bridal and nilame attire, surrounded by white jasmine and a gold frame" width={851} height={1849} fetchPriority="high" />
             <div className="sinhala-card-toolbar">
-              <a href="#invitation" className="monogram" aria-label="Ekmi and Isuru">E <span>&</span> I</a>
+              <a href="#invitation" className="monogram" aria-label="Ekmini and Isuru">E <span>&</span> I</a>
               <Button variant="outline" size="sm" onClick={() => { setCopied(false); setShareOpen(true); }}><Share2 /> {copy.card.share}</Button>
             </div>
             <div className="sinhala-card-copy language-fade" key={language}>
@@ -129,8 +129,7 @@ function WeddingInvitation() {
             <p className="sinhala-invite-copy">{copy.details.invite[0]}<br />{copy.details.invite[1]}</p>
             <p className="sinhala-date">{copy.details.date}</p>
             <div className="sinhala-poruwa">
-              <h2>{copy.details.poruwa}</h2>
-              <p>{copy.details.time}</p>
+              {copy.details.schedule.map(item => <div className="sinhala-schedule-item" key={item.title}><h2>{item.title}</h2><p>{item.time}</p></div>)}
             </div>
             <Button variant="outline" asChild size="sm" className="mb-4"><a href="#venue"><MapPin /> {copy.details.venue}</a></Button><br />
             <Button variant="outline" size="sm" onClick={() => setLetterOpen(true)}>{copy.details.letter} <ArrowUpRight size={16} /></Button>
@@ -155,11 +154,12 @@ function WeddingInvitation() {
             <p className="thanks-date">{copy.thanks.date}</p>
           </div>
           <figure className="thanks-portrait">
-            <img src={weddingAssetUrl({ url: couplePortrait })} alt="Illustrated portrait of Ekmi in a white gown holding a white bouquet beside Isuru in a navy suit under a garden arch" width={1199} height={1312} loading="lazy" />
+            <img src={weddingAssetUrl({ url: couplePortrait })} alt="Illustrated portrait of Ekmini in a white gown holding a white bouquet beside Isuru in a navy suit under a garden arch" width={1199} height={1312} loading="lazy" />
           </figure>
         </section>
       </main>
       <footer className="site-footer" lang={language}><a className="monogram" href="#invitation">E <span>&</span> I</a><span>{copy.footer}</span><Heart size={15} strokeWidth={1} /></footer>
+      <p className="studio-credit" lang={language}>{copy.credit.before} <a href={invitationStudio.url} target="_blank" rel="noopener noreferrer">{invitationStudio.name}</a><a className="studio-credit-contact" href={invitationStudio.url} target="_blank" rel="noopener noreferrer">{copy.credit.contact} <ArrowUpRight size={12} aria-hidden="true" /></a></p>
       <Dialog open={letterOpen} onOpenChange={setLetterOpen}><DialogContent className="max-w-md botanical-letter" lang={language}><div className="letter"><Flower2 className="letter-icon" size={40} strokeWidth={1} /><p className="eyebrow">{copy.letter.eyebrow}</p><DialogTitle className="section-title">{copy.letter.title}</DialogTitle><DialogDescription className="section-copy">{copy.letter.copy}</DialogDescription><div className="botanical-divider"><Heart size={18} strokeWidth={1} /></div><p className="hero-date">{copy.letter.date}</p><Button variant="ghost" asChild><a href="#venue" onClick={() => setLetterOpen(false)}><MapPin /> {copy.letter.venue} <ArrowDown /></a></Button><p className="note-signature">{copy.letter.signature}</p><Button variant="outline" className="mt-5" onClick={downloadCalendar}><CalendarDays /> {copy.letter.calendar}</Button></div></DialogContent></Dialog>
       <Dialog open={shareOpen} onOpenChange={setShareOpen}><DialogContent className="max-w-sm botanical-letter" lang={language}><DialogTitle className="share-title">{copy.share.title}</DialogTitle><DialogDescription>{copy.share.copy}</DialogDescription><Button onClick={copyInvitation}>{copied ? <Check /> : <Copy />}{copied ? copy.share.copied : copy.share.copyLink}</Button><Button asChild variant="outline"><a href={`https://wa.me/?text=${encodeURIComponent(copy.share.message)}`} onClick={event => { event.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(copy.share.message + invitationUrl())}`; }} target="_blank" rel="noreferrer"><Share2 /> {copy.share.whatsapp}</a></Button></DialogContent></Dialog>
       </>}

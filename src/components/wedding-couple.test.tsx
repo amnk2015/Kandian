@@ -9,7 +9,7 @@ describe("Couple entrance playback", () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue();
     render(<WeddingCouple src="/couple.mp4" poster="/couple.jpg" />);
     expect(play).toHaveBeenCalledTimes(1);
-    const video = screen.getByLabelText("Ekmi and Isuru walking together in traditional Kandyan wedding attire") as HTMLVideoElement;
+    const video = screen.getByLabelText("Ekmini and Isuru walking together in traditional Kandyan wedding attire") as HTMLVideoElement;
     video.currentTime = 8;
     fireEvent.ended(video);
     fireEvent.click(screen.getByRole("button", { name: "Replay animation" }));

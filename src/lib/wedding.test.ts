@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { calendarFile, countdown, guestInvitationLink, guestName, wedding, venueDirectionsUrl } from "./wedding";
 
 describe("Wedding invitation", () => {
-  it("personalizes the invitation for Ekmi and Isuru", () => {
-    expect(wedding.bride).toBe("Ekmi");
+  it("personalizes the invitation for Ekmini and Isuru", () => {
+    expect(wedding.bride).toBe("Ekmini");
     expect(wedding.groom).toBe("Isuru");
-    expect(calendarFile()).toContain("SUMMARY:Ekmi & Isuru's Wedding");
+    expect(calendarFile()).toContain("SUMMARY:Ekmini & Isuru's Wedding");
   });
   it("never counts below zero after the wedding", () => {
     expect(countdown("2027-06-18T16:00:00+05:30", Date.parse("2027-06-19T00:00:00Z"))).toEqual({ days: 0, hours: 0, minutes: 0, seconds: 0 });

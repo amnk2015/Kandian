@@ -1,9 +1,16 @@
+/** The studio that made this invitation, credited at the foot of the page. */
+export const invitationStudio = { name: "The Velvet Cards", url: "https://www.facebook.com/thevelvetcards/" };
+
 export const wedding = {
-  bride: "Ekmi",
+  bride: "Ekmini",
   groom: "Isuru",
   date: "2027-02-03T00:00:00+05:30",
   dateLabel: "Wednesday, 3 February 2027",
-  poruwaTimeSinhala: "පෙ.ව. 09.30 – පෙ.ව. 10.30",
+  /** The day's timings, shown in order on the invitation. Add or remove entries for each wedding. */
+  schedule: [
+    { titleSinhala: "වේලාව", title: "Time", timeSinhala: "පෙ.ව. 09.00 – ප.ව. 04.00", time: "9.00 a.m. – 4.00 p.m." },
+    { titleSinhala: "පෝරුවේ චාරිත්‍ර", title: "Poruwa Ceremony", timeSinhala: "පෙ.ව. 09.30 – පෙ.ව. 10.30", time: "9.30 a.m. – 10.30 a.m." },
+  ],
   venue: "Asliya Regency, Pilassa, Kurunegala",
   venueSinhala: "අස්ලිය රීජන්සි, පිලැස්ස, කුරුණෑගල",
   venuePlaceId: "ChIJFUkMUuU44zoRKysrAuMnCNY",

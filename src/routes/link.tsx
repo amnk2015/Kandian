@@ -8,7 +8,7 @@ import { guestInvitationLink, guestName } from "@/lib/wedding";
 
 export const Route = createFileRoute("/link")({
   head: () => ({ meta: [
-    { title: "ආරාධනා link හදන්න — Ekmi & Isuru" },
+    { title: "ආරාධනා link හදන්න — Ekmini & Isuru" },
     { name: "robots", content: "noindex, nofollow" },
   ] }),
   component: GuestLinkMaker,

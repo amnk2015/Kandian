@@ -2,24 +2,14 @@ import type { CSSProperties } from "react";
 
 // Fixed, deterministic values keep server and browser markup identical.
 const petals = [
-  { left: 2, size: 27, duration: 15, delay: 12, sway: -32, kind: "flower" },
-  { left: 8, size: 22, duration: 14, delay: 11, sway: -59, kind: "petal" },
-  { left: 13, size: 30, duration: 16, delay: 1, sway: -43, kind: "flower" },
-  { left: 19, size: 19, duration: 14, delay: 7, sway: -47, kind: "petal" },
-  { left: 24, size: 28, duration: 13, delay: 18, sway: -60, kind: "flower" },
-  { left: 30, size: 17, duration: 13, delay: 18, sway: 31, kind: "petal" },
-  { left: 35, size: 25, duration: 13, delay: 17, sway: -39, kind: "flower" },
-  { left: 41, size: 19, duration: 15, delay: 17, sway: -48, kind: "petal" },
-  { left: 46, size: 26, duration: 15, delay: 3, sway: -41, kind: "flower" },
-  { left: 52, size: 16, duration: 14, delay: 18, sway: -49, kind: "petal" },
-  { left: 57, size: 25, duration: 20, delay: 17, sway: 54, kind: "flower" },
-  { left: 63, size: 18, duration: 20, delay: 18, sway: 41, kind: "petal" },
-  { left: 68, size: 26, duration: 16, delay: 5, sway: -32, kind: "flower" },
-  { left: 74, size: 20, duration: 17, delay: 16, sway: 58, kind: "petal" },
-  { left: 79, size: 27, duration: 20, delay: 9, sway: -33, kind: "flower" },
-  { left: 85, size: 20, duration: 19, delay: 5, sway: 34, kind: "petal" },
-  { left: 90, size: 29, duration: 19, delay: 1, sway: -54, kind: "flower" },
-  { left: 96, size: 20, duration: 18, delay: 10, sway: 49, kind: "petal" },
+  { left: 4, size: 18, duration: 22, delay: 3, sway: 28, kind: "flower" },
+  { left: 14, size: 13, duration: 24, delay: 14, sway: -24, kind: "petal" },
+  { left: 27, size: 16, duration: 26, delay: 8, sway: 22, kind: "flower" },
+  { left: 41, size: 12, duration: 25, delay: 19, sway: -20, kind: "petal" },
+  { left: 59, size: 12, duration: 25, delay: 6, sway: 20, kind: "petal" },
+  { left: 73, size: 16, duration: 26, delay: 17, sway: -22, kind: "flower" },
+  { left: 86, size: 13, duration: 24, delay: 11, sway: 24, kind: "petal" },
+  { left: 96, size: 18, duration: 22, delay: 21, sway: -28, kind: "flower" },
 ] as const;
 
 function Jasmine() {

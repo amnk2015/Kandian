@@ -1,4 +1,4 @@
-import { wedding } from "./wedding";
+import { invitationStudio, wedding } from "./wedding";
 
 export type Language = "si" | "en";
 
@@ -7,7 +7,7 @@ export const weddingCopy = {
   si: {
     languageLabel: "ආරාධනයේ භාෂාව",
     music: { play: "සංගීතය වාදනය කරන්න", pause: "සංගීතය නවත්වන්න", unavailable: "සංගීතය දැන් ලබාගත නොහැක.", blocked: "සංගීතය ආරම්භ වුණේ නැහැ. නැවත ඔබන්න." },
-    opening: { shri: "ශ්‍රී", title: "සුබ මංගලම්!", eyebrow: "ආදරයෙන් බැඳෙන අපේ කතාව", bride: "එක්මිණී", and: "සහ", groom: "ඉසුරු", date: "2027 පෙබරවාරි 03", weekday: "බදාදා", open: "ආරාධනය බලන්න" },
+    opening: { shri: "ශ්‍රී", title: "සුබ මංගලම්", bride: "එක්මිණී", and: "සහ", groom: "ඉසුරු", open: "ආරාධනය බලන්න" },
     card: {
       share: "ආරාධනය බෙදාගන්න", welcome: "සාදර ඇරයුමයි", title: ["විවාහ මංගල", "උත්සවය"], familyIntro: "දෙමාපියන්ගේ ආශිර්වාදය සමඟින්",
       brideParents: ["W. D. ගාමිණි මුණසිංහ", "මහතා සහ", "L. S. සදකාන්තී", "මහත්මියගේ"], brideRelation: "ආදරණීය දියණිය", bride: "එක්මිණී",
@@ -16,7 +16,7 @@ export const weddingCopy = {
     guest: (name: string) => ["ආදරණීය ", name, " වෙත"] as const,
     details: {
       invite: ["අපේ ආදර කතාවේ නව ඇරඹුම", "සමරන්න ඔබට ආදරයෙන් ආරාධනා කරමු."], date: "2027 පෙබරවාරි 03 · බදාදා",
-      poruwa: "පෝරුවේ චාරිත්‍ර", time: `වේලාව: ${wedding.poruwaTimeSinhala}`, venue: "ස්ථානය බලන්න", letter: "ආරාධනා පත බලන්න", more: "අපේ විශේෂ දවස",
+      schedule: wedding.schedule.map(item => ({ title: item.titleSinhala, time: `වේලාව: ${item.timeSinhala}` })), venue: "ස්ථානය බලන්න", letter: "ආරාධනා පත බලන්න", more: "අපේ විශේෂ දවස",
     },
     countdown: { eyebrow: "සෑම මොහොතකම අපේ විශේෂ දවස ළං වෙනවා", title: "අපේ මංගල දිනයට තව", label: "මංගල දිනයට ඉතිරි කාලය", units: { days: "දින", hours: "පැය", minutes: "මිනිත්තු", seconds: "තත්පර" } },
     venue: {
@@ -26,13 +26,14 @@ export const weddingCopy = {
     },
     thanks: { label: "අපේ ස්තුතිය", eyebrow: "ඔබ සැමට ආදරයෙන්", title: "ස්තුතියි", copy: ["සෙනෙහසින් ලියැවෙන අපගේ ජීවිත කතාවේ", "සුන්දරම දිනය, ඔබගේ පැමිණීමෙන්", "තවත් අර්ථවත් වනු ඇතැයි අපි විශ්වාස කරමු."], bride: "එක්මිණී", groom: "ඉසුරු", date: "2027 පෙබරවාරි 03" },
     footer: "අප ආදරය කරන ඔබ සැමට, ආදරයෙන්.",
+    credit: { before: "මෙම ඩිජිටල් ආරාධනා පත නිර්මාණය කළේ", contact: "ඔබේ ආරාධනා පතත් අපෙන් සකසා ගන්න" },
     letter: { eyebrow: "විශේෂයෙන්ම ඔබට", title: "ඔබට ආරාධනා!", copy: "අපේ පවුල් සමඟින්, අපගේ මංගල පොරොන්දුවලට සාක්ෂි වී අපේ නව ජීවිතයේ ආරම්භය සමරන්න අපි ඔබට ආරාධනා කරමු.", date: "2027 පෙබරවාරි 03 · බදාදා", venue: "ස්ථානය සොයන්න", signature: "එක්මිණී සහ ඉසුරු", calendar: "දින දර්ශනයට එක් කරන්න" },
     share: { title: "ආදරය බෙදාගනිමු.", copy: "එක්මිණී සහ ඉසුරුගේ විවාහ ආරාධනය ඔබේ ආදරණීයයන් සමඟ බෙදාගන්න.", copyLink: "ආරාධනා link එක copy කරන්න", copied: "Link එක copy කළා", whatsapp: "WhatsApp හරහා බෙදාගන්න", message: "එක්මිණී සහ ඉසුරුගේ විවාහ මංගල උත්සවයට ඔබට ආදරයෙන් ආරාධනා කරමු! " },
   },
   en: {
     languageLabel: "Invitation language",
     music: { play: "Play music", pause: "Pause music", unavailable: "Music is unavailable. Please try again.", blocked: "Music couldn't start. Tap to try again." },
-    opening: { shri: "", title: "Our Wedding", eyebrow: "A beautiful beginning, together", bride: wedding.bride, and: "&", groom: wedding.groom, date: "3 February 2027", weekday: "Wednesday", open: "View invitation" },
+    opening: { shri: "", title: "Our Wedding", bride: wedding.bride, and: "&", groom: wedding.groom, open: "View invitation" },
     card: {
       share: "Share invitation", welcome: "You are warmly invited", title: ["Wedding", "Celebration"], familyIntro: "With the blessings of our parents",
       brideParents: ["Mr. W. D. Gamini Munasinghe", "and", "Mrs. L. S. Sadakanthi", ""], brideRelation: "Beloved daughter", bride: wedding.bride,
@@ -41,7 +42,7 @@ export const weddingCopy = {
     guest: (name: string) => ["Dear ", name, ""] as const,
     details: {
       invite: ["We joyfully invite you to celebrate", "the beginning of our love story."], date: wedding.dateLabel,
-      poruwa: "Poruwa Ceremony", time: "Time: 9.30 a.m. – 10.30 a.m.", venue: "View venue", letter: "Open invitation letter", more: "Our special day",
+      schedule: wedding.schedule.map(item => ({ title: item.title, time: `Time: ${item.time}` })), venue: "View venue", letter: "Open invitation letter", more: "Our special day",
     },
     countdown: { eyebrow: "Every moment brings our special day closer", title: "Counting down to our wedding", label: "Time left until the wedding", units: { days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds" } },
     venue: {
@@ -51,6 +52,7 @@ export const weddingCopy = {
     },
     thanks: { label: "Our thanks", eyebrow: "With love to you all", title: "Thank you", copy: ["On the most beautiful day", "of our life's love story, your presence", "will make it all the more meaningful."], bride: wedding.bride, groom: wedding.groom, date: "3 February 2027" },
     footer: "Made with love, for the people we love.",
+    credit: { before: "Digital invitation crafted by", contact: "Order your own invitation" },
     letter: { eyebrow: "Especially for you", title: "You're invited.", copy: "Together with our families, we invite you to witness our vows and celebrate the start of our life together.", date: wedding.dateLabel, venue: "Find the venue", signature: `${wedding.bride} & ${wedding.groom}`, calendar: "Add to calendar" },
     share: { title: "A little love, shared.", copy: `Share ${wedding.bride} & ${wedding.groom}'s wedding invitation with someone special.`, copyLink: "Copy invitation link", copied: "Invitation link copied", whatsapp: "Share on WhatsApp", message: `You're invited to ${wedding.bride} & ${wedding.groom}'s wedding! ` },
   },

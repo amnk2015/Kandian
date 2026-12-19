@@ -18,7 +18,7 @@ export function WeddingCouple({ src, poster }: { src: string; poster: string }) 
     return () => preference.removeEventListener("change", update);
   }, [src]);
   return <div className="couple-film">
-    <video ref={ref} src={src} poster={poster} muted playsInline preload="auto" aria-label="Ekmi and Isuru walking together in traditional Kandyan wedding attire" onPlay={() => { setPlaying(true); setEnded(false); }} onPause={() => setPlaying(false)} onEnded={() => { setPlaying(false); setEnded(true); }} onError={() => setUnavailable(true)} />
+    <video ref={ref} src={src} poster={poster} muted playsInline preload="auto" aria-label="Ekmini and Isuru walking together in traditional Kandyan wedding attire" onPlay={() => { setPlaying(true); setEnded(false); }} onPause={() => setPlaying(false)} onEnded={() => { setPlaying(false); setEnded(true); }} onError={() => setUnavailable(true)} />
     <Button className="couple-film-control" variant="outline" size="sm" disabled={unavailable} onClick={() => {
       const video = ref.current;
       if (!video) return;
