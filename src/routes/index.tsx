@@ -3,10 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, CalendarDays, Check, Flower2, Copy, Heart, Share2, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { calendarFile, countdown, guestFromSearch, invitationStudio, siteUrl, wedding } from "@/lib/wedding";
+import { calendarFile, guestFromSearch, invitationStudio, siteUrl, wedding } from "@/lib/wedding";
 import music from "@/assets/wedding-music.asset.json";
 import { MusicToggle, WeddingMusic } from "@/components/wedding-music";
 import { LanguageSwitch } from "@/components/language-switch";
+import { ScrollHint } from "@/components/scroll-hint";
+import { WeddingCountdown } from "@/components/wedding-countdown";
 import { weddingCopy, type Language } from "@/lib/wedding-copy";
 import greenOpening from "@/assets/jasmine-green-opening.asset.json";
 import greenVideo from "@/assets/jasmine-green-loop.asset.json";
@@ -50,14 +52,7 @@ function WeddingInvitation() {
   const [copied, setCopied] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [musicMessage, setMusicMessage] = useState<"unavailable" | "blocked" | null>(null);
-  const [time, setTime] = useState<ReturnType<typeof countdown> | null>(null);
   const copy = weddingCopy[language];
-  useEffect(() => {
-    const update = () => setTime(countdown(wedding.date, Date.now()));
-    update();
-    const interval = window.setInterval(update, 1000);
-    return () => window.clearInterval(interval);
-  }, []);
 
   function downloadCalendar() {
     const url = URL.createObjectURL(new Blob([calendarFile()], { type: "text/calendar;charset=utf-8" }));
@@ -102,6 +97,7 @@ function WeddingInvitation() {
       {!invitationOpened ? <WeddingOpening image={weddingAssetUrl(greenOpening)} video={weddingAssetUrl(greenVideo)} language={language} onLanguageChange={setLanguage} musicPlaying={musicPlaying} onToggleMusic={toggleMusic} onOpen={openInvitation} /> : <>
       <MusicToggle className="invitation-music" playing={musicPlaying} labels={copy.music} onToggle={toggleMusic} />
       <LanguageSwitch className="invitation-language" language={language} onChange={setLanguage} />
+      <ScrollHint label={copy.scrollHint} lang={language} />
       <main className="invitation-enter" lang={language}>
         <section className="sinhala-invitation" id="invitation" lang={language} aria-label="Ekmini and Isuru wedding invitation">
           <div className="sinhala-card">
@@ -143,12 +139,7 @@ function WeddingInvitation() {
             <a className="sinhala-more" href="#countdown">{copy.details.more} <ArrowDown size={15} /></a>
           </div>
         </section>
-        <section className="section countdown-section botanical-section" id="countdown" lang={language}>
-          <Flower2 className="botanical-flourish" size={26} strokeWidth={1} />
-          <p className="eyebrow">{copy.countdown.eyebrow}</p>
-          <h2 className="section-title">{copy.countdown.title}</h2>
-          <div className="countdown" aria-label={copy.countdown.label}>{(["days", "hours", "minutes", "seconds"] as const).map(unit => <div className="countdown-unit" key={unit}><strong>{time ? String(time[unit]).padStart(2, "0") : "—"}</strong><span>{copy.countdown.units[unit]}</span></div>)}</div>
-        </section>
+        <WeddingCountdown language={language} />
         <WeddingVenueMap language={language} />
         <section className="section note-section botanical-section wedding-thanks" id="our-note" lang={language} aria-label={copy.thanks.label}>
           <p className="thanks-eyebrow">{copy.thanks.eyebrow}</p>
