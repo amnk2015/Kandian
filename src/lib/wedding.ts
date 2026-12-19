@@ -1,3 +1,6 @@
+/** The invitation's public address, used for link previews (WhatsApp, Facebook). Set VITE_SITE_URL when the domain changes. */
+export const siteUrl = (import.meta.env["VITE_SITE_URL"] || "https://kandian.vercel.app").replace(/\/+$/, "");
+
 /** The studio that made this invitation, credited at the foot of the page. */
 export const invitationStudio = { name: "The Velvet Cards", url: "https://www.facebook.com/thevelvetcards/" };
 

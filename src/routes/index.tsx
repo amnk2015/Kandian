@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, CalendarDays, Check, Flower2, Copy, Heart, Share2, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { calendarFile, countdown, guestName, invitationStudio, wedding } from "@/lib/wedding";
+import { calendarFile, countdown, guestName, invitationStudio, siteUrl, wedding } from "@/lib/wedding";
 import music from "@/assets/wedding-music.asset.json";
 import { MusicToggle, WeddingMusic } from "@/components/wedding-music";
 import { LanguageSwitch } from "@/components/language-switch";
@@ -24,7 +24,13 @@ export const Route = createFileRoute("/")({
     { property: "og:title", content: "Ekmini & Isuru — You're invited" },
     { property: "og:description", content: "Join us as we begin our forever. A wedding invitation from Ekmini and Isuru." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: `${siteUrl}/` },
+    { property: "og:image", content: `${siteUrl}/og-image.jpg` },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "629" },
+    { property: "og:image:alt", content: "Illustrated portrait of Ekmini and Isuru in Kandyan wedding attire" },
     { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: `${siteUrl}/og-image.jpg` },
   ] }),
   validateSearch: (search: Record<string, unknown>): { to?: string } => {
     const to = guestName(search["to"]);
