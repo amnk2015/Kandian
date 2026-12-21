@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, CalendarDays, Check, Flower2, Copy, Heart, Sha
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { calendarFile, guestFromSearch, invitationStudio, siteUrl, wedding } from "@/lib/wedding";
-import music from "@/assets/wedding-music.asset.json";
+import music from "@/assets/ordinary.mp3";
 import { MusicToggle, WeddingMusic } from "@/components/wedding-music";
 import { LanguageSwitch } from "@/components/language-switch";
 import { ScrollHint } from "@/components/scroll-hint";
@@ -91,7 +91,7 @@ function WeddingInvitation() {
   const guestLine = guest ? copy.guest(guest) : null;
   return (
     <>
-      <WeddingMusic ref={audioRef} src={weddingAssetUrl(music)} onPlayingChange={setMusicPlaying} onUnavailable={() => setMusicMessage("unavailable")} />
+      <WeddingMusic ref={audioRef} src={weddingAssetUrl({ url: music })} onPlayingChange={setMusicPlaying} onUnavailable={() => setMusicMessage("unavailable")} />
       {musicMessage && <p className="music-status" role="status" lang={language}>{copy.music[musicMessage]}</p>}
       <FallingPetals />
       {!invitationOpened ? <WeddingOpening image={weddingAssetUrl(greenOpening)} video={weddingAssetUrl(greenVideo)} language={language} onLanguageChange={setLanguage} musicPlaying={musicPlaying} onToggleMusic={toggleMusic} onOpen={openInvitation} /> : <>
